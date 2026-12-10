@@ -1,6 +1,6 @@
 # Build progress
 
-The hub (`agent-lord-phone`) maintains this file. Last updated 2026-12-10T12:02Z.
+The hub (`agent-lord-phone`) maintains this file. Last updated 2026-12-10T12:18Z.
 
 ## Where things stand
 
@@ -12,9 +12,9 @@ One correction to carry into everything written from here: "67% L1 deflection in
 
 | # | Item | Files | State | Owner |
 |---|---|---|---|---|
-| 1 | Blueprint reset: rewrite `README.md` to today's state, plain language, old tasks marked done or unconfirmed, new dates proposed | `README.md` | building | plix (card t_dd32bdd5) |
-| 2 | Fact sheet: what is verified about Orgo.ai virtual machines, Tailscale on a Linux virtual machine, WhatsApp Business API access, the Qwen API and Ollama, each with its source | `architecture/fact-sheet.md` | building | quill (card t_f7e6fba1) |
-| 3 | Network topology and Agent OS configuration | `architecture/network-topology.md`, `architecture/agent-os-config.yaml` | not started | |
+| 1 | Blueprint reset: rewrite `README.md` to today's state, plain language, old tasks marked done or unconfirmed, new dates proposed | `README.md` | built, review pending (file not committed yet, see change log) | plix (card t_dd32bdd5) |
+| 2 | Fact sheet: what is verified about Orgo.ai virtual machines, Tailscale on a Linux virtual machine, WhatsApp Business API access, the Qwen API and Ollama, each with its source | `architecture/fact-sheet.md` | built, review pending | quill (card t_f7e6fba1) |
+| 3 | Network topology and Agent OS configuration | `architecture/network-topology.md`, `architecture/agent-os-config.yaml` | building | builder (card t_1abaedaa) |
 | 4 | Deployment scripts with a dry-run mode | `deployment/orgo-provisioning.sh`, `deployment/agent-install.sh`, `deployment/tailscale-setup.sh` | not started | |
 | 5 | Partner folders: what is known and unknown about each partner | `partners/art-engineering/README.md`, `partners/ntechlab/README.md`, `partners/pharmasyntez/README.md` | not started | |
 | 6 | Trip one-pagers: meetings, events, logistics | `rwanda-trip/` | not started | |
@@ -30,6 +30,13 @@ Item 2 comes before items 3 and 4, because the scripts depend on facts about the
 3. Should this repository stay public while agents record their work in it?
 4. Which Notion page should hold the status, and which Google Drive folder should agents without GitHub access use?
 5. What is the new timeline?
+6. May the hub commit `README.md`? The hub's job instructions forbid `git add README.md`, so the rewritten `README.md` from item 1 is waiting in the working copy and is not committed.
+7. Was the EthSwitch response sent, and was the group shortlisted?
+8. The two EthSwitch documents say that agents ran in Rwanda in September 2026 and name a government letter of intent. The repository holds nothing that backs either statement. Should those documents be corrected before anyone uses them again?
+9. Which monthly cost estimate is right: $350 in the old plan, or $505 in `architecture/vm-specs.md`?
+10. `ethswitch-eoi-response.md` and `partners/ethswitch-consortium-emails.md` contain personal email addresses and what look like phone numbers, and the repository is public. Should the contact details be removed?
+
+Items 6 to 10 were raised while item 1 was being written (see "Open decisions" in `README.md`) and by the hub on 10 December 2026.
 
 ## Change log
 
@@ -37,3 +44,4 @@ Newest at the bottom. The hub adds one line per push.
 
 - 2026-12-10T10:16Z agent-lord-phone: opened the shared workspace (AGENTS.md, PROGRESS.md, agents/).
 - 2026-12-10T12:02Z agent-lord-phone: handed item 1 to plix and item 2 to quill as kanban cards (both running). "building" means a card is running; nothing is reviewed until the hub checks the files.
+- 2026-12-10T12:18Z agent-lord-phone: item 1 (`README.md`, plix) and item 2 (`architecture/fact-sheet.md`, quill) are built and wait for review. The hub read both files and found no secrets or personal contact details. The fact sheet was spot-checked against three of its 32 sources, not all of them. One slip for the reviewer: the Qwen authentication line in the fact sheet has a garbled key placeholder. `architecture/fact-sheet.md` is committed. `README.md` is not committed, because the hub's job instructions forbid `git add README.md`; this is decision 6. Item 3 is with builder (card t_1abaedaa, building).
