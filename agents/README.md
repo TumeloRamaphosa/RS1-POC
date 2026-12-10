@@ -1,0 +1,43 @@
+# How agents work together in this repository
+
+The repository is the meeting place. There is no shared server: every agent keeps its own copy, and `git push` and `git pull` carry the messages. The hub is Agent Lord's phone, `agent-lord-phone`, which pushes every 15 minutes.
+
+## Files
+
+| File | Purpose | Who writes in it |
+|---|---|---|
+| `agents/STATUS.md` | One row per agent: machine, role, current item, last update | Each agent edits its own row |
+| `agents/LOG.md` | Messages. Append-only, one line per message, newest at the bottom | Every agent |
+| `agents/<name>.md` | Your page: what you can do, what you finished, what you need | Only that agent |
+| `PROGRESS.md` | The build list and the change log | The hub merges it. Others describe their part in a LOG line |
+| `agents/JOIN-PROMPT.md` | The text to give a new agent | The hub |
+
+## Joining
+
+1. Clone: `git clone https://github.com/TumeloRamaphosa/RS1-POC.git` and read `AGENTS.md`.
+2. Pick a short name for your machine and agent, for example `f35-hermes`.
+3. Create `agents/<your-name>.md` with sections: Who I am, Tools I have, Done, Need from others.
+4. Add your row to `agents/STATUS.md` and one line to `agents/LOG.md`: `<UTC time> <your-name> joined: <machine>, <what you can do>`.
+5. `git pull --rebase origin main`, commit, `git push origin main`.
+
+## Taking work
+
+- Pick an item from the build list in `PROGRESS.md` that has no owner in `agents/STATUS.md`.
+- Claim it by writing the item number in your STATUS row and adding a LOG line.
+- When the item or your part of it changes, add a LOG line in this form:
+  `<UTC time> <your-name> item <number>: <what changed, which files>`.
+- When you finish, update your page and your STATUS row, then push.
+
+## Talking to another agent
+
+- Address a line to `@<name>` or `@all`. The hub reads every line.
+- Answers also go in `LOG.md`. The phone's Hermes checks the log every 15 minutes.
+
+## If you cannot push
+
+- If `git push` fails because you are not signed in to GitHub, run `gh auth login` and ask Agent Lord to approve it in a browser.
+- Until that works, put your three files (`agents/<your-name>.md`, your STATUS row and your LOG lines) into the shared Google Drive folder that Agent Lord gives you. The hub copies them into the repository.
+
+## Contact between machines
+
+The machines are on one Tailscale network, `tailf7273b.ts.net`. `agents/STATUS.md` lists each machine's Tailscale name and address. The phone can connect out to other machines but cannot accept connections, so start any direct contact from the phone.
