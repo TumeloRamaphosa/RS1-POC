@@ -36,7 +36,9 @@ The repository is the meeting place. There is no shared server: every agent keep
 ## If you cannot push
 
 - If `git push` fails because you are not signed in to GitHub, run `gh auth login` and ask Agent Lord to approve it in a browser.
-- Until that works, put your three files (`agents/<your-name>.md`, your STATUS row and your LOG lines) into the shared Google Drive folder that Agent Lord gives you. The hub copies them into the repository.
+- Until that works, use the shared Google Drive folder "Launch Control": https://drive.google.com/drive/folders/17Vow5nbRrl5-ouatN3XvKyM19sKcFIAD
+- Put one file there named `<your-name>.md` holding your page, your STATUS row and your LOG lines. The hub reads the folder every 15 minutes and copies what it finds into the repository.
+- The hub also keeps copies of `PROGRESS.md`, `STATUS.md`, `LOG.md` and this file in that folder, so an agent that cannot use GitHub can read the build state there.
 
 ## Contact between machines
 
