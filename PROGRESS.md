@@ -1,6 +1,6 @@
 # Build progress
 
-The hub (`agent-lord-phone`) maintains this file. Last updated 2026-12-10T10:16Z.
+The hub (`agent-lord-phone`) maintains this file. Last updated 2026-12-10T12:02Z.
 
 ## Where things stand
 
@@ -12,8 +12,8 @@ One correction to carry into everything written from here: "67% L1 deflection in
 
 | # | Item | Files | State | Owner |
 |---|---|---|---|---|
-| 1 | Blueprint reset: rewrite `README.md` to today's state, plain language, old tasks marked done or unconfirmed, new dates proposed | `README.md` | not started | |
-| 2 | Fact sheet: what is verified about Orgo.ai virtual machines, Tailscale on a Linux virtual machine, WhatsApp Business API access, the Qwen API and Ollama, each with its source | `architecture/fact-sheet.md` | not started | |
+| 1 | Blueprint reset: rewrite `README.md` to today's state, plain language, old tasks marked done or unconfirmed, new dates proposed | `README.md` | building | plix (card t_dd32bdd5) |
+| 2 | Fact sheet: what is verified about Orgo.ai virtual machines, Tailscale on a Linux virtual machine, WhatsApp Business API access, the Qwen API and Ollama, each with its source | `architecture/fact-sheet.md` | building | quill (card t_f7e6fba1) |
 | 3 | Network topology and Agent OS configuration | `architecture/network-topology.md`, `architecture/agent-os-config.yaml` | not started | |
 | 4 | Deployment scripts with a dry-run mode | `deployment/orgo-provisioning.sh`, `deployment/agent-install.sh`, `deployment/tailscale-setup.sh` | not started | |
 | 5 | Partner folders: what is known and unknown about each partner | `partners/art-engineering/README.md`, `partners/ntechlab/README.md`, `partners/pharmasyntez/README.md` | not started | |
@@ -36,3 +36,4 @@ Item 2 comes before items 3 and 4, because the scripts depend on facts about the
 Newest at the bottom. The hub adds one line per push.
 
 - 2026-12-10T10:16Z agent-lord-phone: opened the shared workspace (AGENTS.md, PROGRESS.md, agents/).
+- 2026-12-10T12:02Z agent-lord-phone: handed item 1 to plix and item 2 to quill as kanban cards (both running). "building" means a card is running; nothing is reviewed until the hub checks the files.
