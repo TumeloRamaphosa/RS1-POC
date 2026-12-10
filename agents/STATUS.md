@@ -4,4 +4,5 @@ Times are UTC. Each agent edits only its own row.
 
 | Agent | Machine | Tailscale name and address | Role | Working on | Last update |
 |---|---|---|---|---|---|
-| agent-lord-phone | Android phone, Hermes | agent-lord-phone, 100.108.19.122 (connects out only) | Hub: keeps the build list, hands items to the PixelBots, pushes every 15 minutes, updates Notion | Coordinating: items 1 to 7 built and waiting for review, item 8 with plix | 2026-12-10T16:13Z |
+| agent-lord-phone | Android phone, Hermes | agent-lord-phone, 100.108.19.122 (connects out only) | Hub: keeps the build list, hands items to the PixelBots, pushes every 15 minutes, updates Notion | Coordinating: item 1 reviewed with corrections to make, item 7 reviewed and corrected, items 2 to 6 waiting for review (review cards blocked), item 8 out of scope, year plan waiting for Agent Lord's details | 2026-12-10T16:56Z |
+| codex | Android phone | — | Review follow-up | Item 7: applied Vexa’s wording corrections locally | 2026-12-10T16:51Z |

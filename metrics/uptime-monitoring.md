@@ -28,7 +28,7 @@ Before the first row is filled in, two rules must be written in the note for tha
 - **What check shows that a machine is up.** For example, the check could ask the machine to answer. The check is **unconfirmed**. A decision by Agent Lord on the check, or the Agent OS documentation, would confirm it.
 - **How a stop that was planned counts.** A person may switch a machine off on purpose. Whether that time counts as down time is **unconfirmed**. A decision by Agent Lord would confirm it.
 
-Whether the uptime of the software on a machine (the WhatsApp gateway, the agents) is measured separately from the machine is also **unconfirmed**. The old plan measures the machines only. A decision on the matter would confirm it.
+Whether the uptime of the software on a machine (the WhatsApp gateway, the agents) is measured separately from the machine is also **unconfirmed**. The old plan sets an uptime target for the machines. Software uptime is a separate measure. A decision on the matter would confirm it.
 
 ### How the uptime is worked out
 
@@ -41,7 +41,7 @@ The uptime percentage is: the minutes the machine was up, divided by all the min
 
 ### Where the readings can come from
 
-The old plan names one source: "Orgo.ai monitoring". No other source is named. These are the candidates. None is set up.
+An API is an interface a program uses to request information from a service. The old plan names one source: "Orgo.ai monitoring". No other source is named. These are the candidates. None is set up.
 
 | Candidate source | State | What would confirm it |
 |---|---|---|
@@ -92,7 +92,7 @@ The plan's target was under 5 seconds. That is the plan's target. No measurement
 
 ### Where the readings can come from
 
-The old plan names one source: "gateway logs". A log is a record, kept by a program, of what it did and when. No other source is named. These are the candidates. None is set up.
+The old plan names one source: "gateway logs". A log is a record, kept by a program, of what it did and when. A webhook is a way for a service to send updates to an address when an event occurs. No other source is named. These are the candidates. None is set up.
 
 | Candidate source | State | What would confirm it |
 |---|---|---|
@@ -125,7 +125,7 @@ The columns are, from left to right:
 
 ## What this template does not measure
 
-The old plan lists more measures under "Success Metrics". Some are in the other two templates: the questions answered without a human are in `ticket-deflection.md`, and the startups in the group are in `cohort-tracking.md`. The plan measures the sending of the morning brief and the evening summary in the same file as the startup group, `cohort-tracking.md`.
+The old plan lists more measures under "Success Metrics". Some are in the other two templates: the questions answered without a human are in `ticket-deflection.md`, and the startups in the group are in `cohort-tracking.md`. The template for tracking whether the morning brief and evening summary were sent is also in `cohort-tracking.md`.
 
 Three measures of the plan are in no template in this folder: the notes folder sync, the government letters and agreements, and the use made of a partner. Whether a template is wanted for them is **unconfirmed**. A decision by Agent Lord would confirm it.
 

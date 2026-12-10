@@ -92,7 +92,7 @@ For each brief that was due, write down whether it was sent, and whether it was 
 
 ### Where the counts can come from
 
-The old plan names one source: "CEO Agent logs". A log is a record, kept by a program, of what it did and when. No other source is named. These are the candidates. None is set up.
+A webhook is a way for a service to send updates to an address when an event occurs. The old plan names one source: "CEO Agent logs". A log is a record, kept by a program, of what it did and when. No other source is named. These are the candidates. None is set up.
 
 | Candidate source | State | What would confirm it |
 |---|---|---|

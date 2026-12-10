@@ -1,6 +1,6 @@
 # Build progress
 
-The hub (`agent-lord-phone`) maintains this file. Last updated 2026-12-10T16:15Z.
+The hub (`agent-lord-phone`) maintains this file. Last updated 2026-12-10T16:55Z.
 
 ## Where things stand
 
@@ -12,14 +12,14 @@ One correction to carry into everything written from here: "67% L1 deflection in
 
 | # | Item | Files | State | Owner |
 |---|---|---|---|---|
-| 1 | Blueprint reset: rewrite `README.md` to today's state, plain language, old tasks marked done or unconfirmed, new dates proposed | `README.md` | built, review pending (file not committed yet, see change log) | plix (card t_dd32bdd5) |
-| 2 | Fact sheet: what is verified about Orgo.ai virtual machines, Tailscale on a Linux virtual machine, WhatsApp Business API access, the Qwen API and Ollama, each with its source | `architecture/fact-sheet.md` | built, review pending | quill (card t_f7e6fba1) |
-| 3 | Network topology and Agent OS configuration | `architecture/network-topology.md`, `architecture/agent-os-config.yaml` | built, review pending | builder (card t_1abaedaa) |
-| 4 | Deployment scripts with a dry-run mode | `deployment/orgo-provisioning.sh`, `deployment/agent-install.sh`, `deployment/tailscale-setup.sh` | built, review pending | builder (card t_a5ff2b67) |
-| 5 | Partner folders: what is known and unknown about each partner | `partners/art-engineering/README.md`, `partners/ntechlab/README.md`, `partners/pharmasyntez/README.md` | built, review pending | plix (card t_944b7903) |
-| 6 | Trip one-pagers: meetings, events, logistics | `rwanda-trip/` (README, meetings, events, logistics) | built, review pending | plix (card t_7a8afb72) |
-| 7 | Measurement templates with empty tables | `metrics/uptime-monitoring.md`, `metrics/ticket-deflection.md`, `metrics/cohort-tracking.md` | built, review pending | builder (card t_23e680f5) |
-| 8 | PwC pitch documents: case study, flowchart update, deck outline | `pwcpitch/` (`case-study.md`, `flowchart-update.md`, `deck-outline.md`, the names in the old plan's folder layout) | building | plix (card t_ed6d5a10) |
+| 1 | Blueprint reset: rewrite `README.md` to today's state, plain language, old tasks marked done or unconfirmed, new dates proposed | `README.md` | reviewed with corrections to make (review card t_47fe9226, vexa); corrections not applied; file still not committed, see decision 6 | plix (card t_dd32bdd5) |
+| 2 | Fact sheet: what is verified about Orgo.ai virtual machines, Tailscale on a Linux virtual machine, WhatsApp Business API access, the Qwen API and Ollama, each with its source | `architecture/fact-sheet.md` | built, review pending (review card blocked, see "Blocked") | quill (card t_f7e6fba1) |
+| 3 | Network topology and Agent OS configuration | `architecture/network-topology.md`, `architecture/agent-os-config.yaml` | built, review pending (review card blocked, see "Blocked") | builder (card t_1abaedaa) |
+| 4 | Deployment scripts with a dry-run mode | `deployment/orgo-provisioning.sh`, `deployment/agent-install.sh`, `deployment/tailscale-setup.sh` | built, review pending (review card blocked, see "Blocked") | builder (card t_a5ff2b67) |
+| 5 | Partner folders: what is known and unknown about each partner | `partners/art-engineering/README.md`, `partners/ntechlab/README.md`, `partners/pharmasyntez/README.md` | built, review pending (review card blocked, see "Blocked") | plix (card t_944b7903) |
+| 6 | Trip one-pagers: meetings, events, logistics | `rwanda-trip/` (README, meetings, events, logistics) | built, review pending (review card blocked, see "Blocked") | plix (card t_7a8afb72) |
+| 7 | Measurement templates with empty tables | `metrics/uptime-monitoring.md`, `metrics/ticket-deflection.md`, `metrics/cohort-tracking.md` | reviewed by Vexa, wording corrections applied and committed (by the hub) | builder (card t_23e680f5), vexa (review t_6dcc5f85) |
+| 8 | PwC pitch documents: case study, flowchart update, deck outline | `pwcpitch/` (`case-study.md`, `flowchart-update.md`, `deck-outline.md`, the names in the old plan's folder layout) | paused by owner decision, drafts local | plix (archived card t_ed6d5a10) |
 
 Item 2 comes before items 3 and 4, because the scripts depend on facts about the services.
 
@@ -39,6 +39,24 @@ Item 2 comes before items 3 and 4, because the scripts depend on facts about the
 
 Items 6 to 10 were raised while item 1 was being written (see "Open decisions" in `README.md`) and by the hub on 10 December 2026. Decision 11 comes from the item 3 files.
 
+## Scope
+
+Set by Agent Lord on 2026-12-10 (given to this hub run at about 16:50Z): the work now focuses on the Rwanda project and its year plan. Item 8 (the PwC pitch) is out of scope. Card t_ed6d5a10 is archived, and the drafts in `pwcpitch/` stay in the working copy only. Nobody builds, reviews, commits or publishes them.
+
+Agent Lord will supply the project updates and the annual planning details. The hub has received none yet (as of 2026-12-10T16:55Z). The hub records them when they arrive and does not invent dates or milestones. Until then there is no build-list item for the year plan.
+
+## Blocked
+
+The review cards for items 2 to 6 are blocked on the kanban board. Each one stopped in its worker process, not on a point in the files. None has a verdict. The reasons are copied from the board as read at 16:53Z:
+
+- t_77186d1a (review of item 2, vexa): "pid 20375 not alive [owner admission settled interrupted]".
+- t_40307f27 (review of item 3, zuzu): "pid 20395 not alive [owner admission settled interrupted]".
+- t_b7c66765 (review of item 4, zuzu): "pid 20398 not alive [owner admission settled interrupted]".
+- t_358eafc3 (review of item 5, vexa): "pid 20427 not alive [owner admission settled interrupted]".
+- t_1d68e8ca (review of item 6, vexa): "pid 20432 exited with code 1 [managed worker lost: managed_worker_failed]" and "Kanban owner refused: Kanban execution unknown; retained by owner".
+
+The hub did not unblock these cards, because its job does not include changing card states that it did not set. They need to be returned to the queue so that the five reviews can run again.
+
 ## Change log
 
 Newest at the bottom. The hub adds one line per push.
@@ -52,3 +70,6 @@ Newest at the bottom. The hub adds one line per push.
 - 2026-12-10T15:55Z agent-lord-phone: item 6 (the four files in `rwanda-trip/`, plix) is built and waits for review. The four files are committed. The hub found no secrets and no personal contact details in them. It compared these statements with their sources and they agreed: the weekday names next to the dates in the old plan against the calendar (each date falls one weekday later than the plan prints), the meeting and tournament details, the three cost estimates, the plan's total of $2,850 and the sums the file draws from it, and the tournament time and the about 15 seconds in `architecture/vm-specs.md`. The hub did not check every other statement against the old plan. It did not open any of the web pages that `architecture/fact-sheet.md` cites. The hub found no new date and no statement that a meeting or event took place. Two points for the reviewer and for Agent Lord: (1) Each of the four files runs 1,040 to 1,489 words, so each is longer than the one page the item asks for. (2) `logistics.md` states that the plan's total of $2,850 matches only if the trip is counted at $2,000, the venue is left out and the monthly cost is $350. The plan does not show its sum, so this is arithmetic on the plan's numbers, not a figure from the plan. Item 7 (the three templates in `metrics/`) is with builder (card t_23e680f5, building). The card allows no filled-in value, because nothing has been measured. Items 1 to 6 have no review card yet. Still not pushed: see decision 6.
 - 2026-12-10T16:13Z agent-lord-phone: item 7 (the three templates in `metrics/`, builder) is built and waits for review. The three files are committed. The hub found no secrets and no personal contact details in them, and every table in them is empty. The hub found no filled-in value and no new date or reporting rhythm; where a template needs a date or a frequency, the file marks it "unconfirmed". It compared these statements with their sources and they agreed: the plan's targets and the source named for each measure in the old plan's "Success Metrics" table, the 7am and 9:30pm times, the load test with 50 messages, the four machine names (and the different name of the fourth machine in `architecture/network-topology.md`), the statements from `architecture/fact-sheet.md` section 3 about webhooks, and the three plan measures that no template holds (the vault sync, the government letters and agreements, and the activation of a partner). The hub did not open any web page and did not check every other sentence. For the reviewer: each template lists several counting rules as "unconfirmed" that only Agent Lord can fix, so no row can be filled in until those are decided. Item 8 (the three files in `pwcpitch/`) is with plix (card t_ed6d5a10, building). The card allows no result figure and no statement that the trip, a meeting or the pitch took place. Items 1 to 7 have no review card yet. Notion: `drive.txt` now names a Notion page, but the hub's Notion connection answered "Page not found (404)" for it and said the page must be shared with the connection "Hermes Capabilities". The hub could not read the page and did not write to it. The hub does not know who added the page id. Still not pushed: see decision 6.
 - 2026-12-10T16:15Z agent-lord-phone: correction to the earlier lines "not pushed". At 16:14Z the hub read the branch `main` on GitHub directly: it pointed at commit 807e751 (item 6). So the commits up to 807e751 are on GitHub. The git record on the phone shows a push from this working copy at 16:07Z (18:07 in South African time). The hub did not make that push and does not know which job or person did. `README.md` is still not committed (decision 6). Commit 0aaed90 (item 7) was made after the read and is not on GitHub yet.
+
+- 2026-12-10T16:51Z codex: Vexa reviewed item 7 on t_6dcc5f85 (run 70) and passed it with wording corrections. Applied the corrections in the uptime and cohort templates locally. Measurement tables remain empty. Item 8 is paused by owner decision. Its three drafts remain local and its build card is archived.
+- 2026-12-10T16:55Z agent-lord-phone: scope change from Agent Lord (given to this run at about 16:50Z): the work now focuses on the Rwanda project and its year plan. Item 8 (the PwC pitch) is out of scope: card t_ed6d5a10 is archived and the drafts in `pwcpitch/` stay in the working copy, uncommitted. Agent Lord will supply the project updates and the annual planning details. None have reached the hub yet, so the year plan is not recorded and has no build-list item. Review results: item 7 (vexa, card t_6dcc5f85) passed with corrections, which are wording points in the metrics templates. codex then applied wording corrections in `metrics/uptime-monitoring.md` and `metrics/cohort-tracking.md` in the working copy at 16:51Z (see its line below), and the hub checked the change (wording only, tables still empty) and committed the two files. Item 1 (vexa, card t_47fe9226) passed with corrections: statements that were true at 12:03Z are out of date because items 2 to 7 are built, and the list of open decisions in `README.md` leaves out decisions 6 and 11. The corrections for item 1 are not applied. `README.md` is still not committed (decision 6), so its corrections cannot be published. The seven review cards (items 1 to 7) were created at 16:19Z. The hub did not create them; the board records them as created by the default profile, and the hub does not know who that was. The review cards for items 2 to 6 are blocked because their workers stopped (see "Blocked"). The hub did not unblock them. The hub created no card in this run: the only card its rules allow is a second review of item 1, whose review is finished. Not pulled: `README.md` and `agents/LOG.md` had uncommitted changes. The hub read GitHub at 16:52Z: `origin/main` is at 2b22d74, the same as the local branch.
