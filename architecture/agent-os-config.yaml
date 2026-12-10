@@ -1,0 +1,327 @@
+# Agent OS configuration template for RS1-POC (build-list item 3).
+#
+# THIS IS A TEMPLATE. It has not been applied to any machine. No machine in this
+# plan exists yet, and no setting below has been tried.
+#
+# How to read this file:
+# - A value in double angle brackets, such as "<<TAILNET_NAME>>", is a
+#   placeholder. The real value is not known or is a secret. The list at the
+#   end of this file names every placeholder.
+# - The key names are proposed by this file. The setting names that Agent OS
+#   really accepts are not recorded in this repository. Check them against the
+#   Agent OS configuration reference before using this file.
+# - Every secret is a placeholder. Never put a real key, token or password in
+#   this file or anywhere else in the repository. Each machine reads its
+#   secrets from a file on that machine, outside git.
+# - The design and the reasons for each choice are in
+#   architecture/network-topology.md. Facts about the services are in
+#   architecture/fact-sheet.md. A number in square brackets is a source there.
+#
+# Status of every value: planned, not deployed, not tested.
+
+template:
+  status: "planned"
+  applied_to_any_machine: false
+  build_list_item: 3
+  companion_document: "architecture/network-topology.md"
+  key_names: "proposed here; the real Agent OS setting names are unconfirmed"
+  written: "2026-12-10"
+
+# Settings that every machine shares.
+common:
+  operating_system: "Ubuntu 22.04 LTS (planned in vm-specs.md; the Ubuntu version on an Orgo machine is unconfirmed [8])"
+  timezone: "Africa/Kigali"  # Central African Time, UTC+2. The brief times below use it.
+  secrets:
+    storage: "a file on each machine, outside git"
+    storage_path: "<<SECRETS_FILE_PATH>>"
+    in_repository: false
+  tailscale:
+    tailnet_name: "<<TAILNET_NAME>>"
+    install_command: "curl -fsSL https://tailscale.com/install.sh | sh"  # [11]
+    join_command: "tailscale up --auth-key=file:<<TAILSCALE_AUTH_KEY_FILE>>"  # [12][13]
+    auth_key_file: "<<TAILSCALE_AUTH_KEY_FILE>>"  # Path on the machine. The key itself is never stored in git.
+    auth_key: "<<TAILSCALE_AUTH_KEY>>"  # Secret. One-off or reusable, made by an admin of the tailnet [13].
+    key_expiry: "disabled for these machines, or use a tagged auth key"  # Advice for machines that run unattended [16].
+    subnet_router: "none planned"
+    exit_node: "none planned"
+  control_hub:
+    port: 42069  # The only Agent OS port named in the repository (README.md, vm-specs.md).
+    listen_address: "the Tailscale address of the machine, never a public address"  # Design choice. Whether Agent OS can be set this way is unconfirmed.
+    reached_from_public_internet: false
+  ollama:
+    host: "127.0.0.1"  # Ollama default [30]. Only software on the same machine can call it.
+    port: 11434  # Ollama default [30].
+    install_command: "curl -fsSL https://ollama.com/install.sh | sh"  # [29]
+    run_as: "systemd service under a dedicated ollama user"  # Recommended by Ollama's docs [29].
+    local_model: "qwen3:8b"  # The local model named in vm-specs.md. Ollama lists a 5.2 GB download [32].
+    local_model_ram_note: "Ollama states that a 7B model generally needs at least 8 GB of RAM [31]. Fits on a 4 GB machine: unconfirmed."
+
+# The four planned machines from architecture/vm-specs.md.
+machines:
+  rw-template:
+    role: "Demonstrations for government, partners and the pitch dry-run"
+    provider: "Orgo.ai (planned). README.md also allows a local server."
+    size:  # From vm-specs.md. Not a listed Orgo size: see network-topology.md, item 2.
+      cpu: 4
+      ram_gb: 8
+      disk_size_gb: 100  # Above the per-machine maximum of 40 GB (Starter) and 80 GB (Growth) [1].
+    orgo_region: "<<ORGO_REGION>>"
+    ssh_port: "<<ORGO_SSH_PORT_RW_TEMPLATE>>"  # Orgo gives each computer its own SSH port [10].
+    tailscale_name: "rw-template"
+    tailscale_ip: "<<TAILSCALE_IP_RW_TEMPLATE>>"
+    public_url: "<<ORGO_PUBLIC_URL_RW_TEMPLATE>>"  # Orgo serves one port per machine at an HTTPS address [9].
+    agent_os:
+      tenants: "one"
+      agents: ["ceo", "support", "tech", "research", "ops"]
+    whatsapp:
+      gateway_listen_address: "0.0.0.0"  # The public URL cannot reach a service on 127.0.0.1 [9].
+      gateway_listen_port: "<<WHATSAPP_GATEWAY_PORT>>"  # The port behind the public URL.
+      phone_number_id: "<<WHATSAPP_PHONE_NUMBER_ID_RW_TEMPLATE>>"
+    models:
+      cloud_model_for: ["ceo", "research"]
+      local_model_for: ["support", "tech", "ops"]
+      local_fallback_model: "<<OLLAMA_FALLBACK_MODEL_TAG>>"  # vm-specs.md names Mistral-7B. Its Ollama tag is not in this repository.
+    obsidian_sync:
+      vault_path: "<<OBSIDIAN_VAULT_PATH_RW_TEMPLATE>>"
+      sync_interval_hours: 6  # From vm-specs.md and README.md.
+
+  rw-arcade-1:
+    role: "Gaming events and community work"
+    provider: "Orgo.ai (planned)"
+    size:
+      cpu: 2
+      ram_gb: 4
+      disk_size_gb: 50  # Not a step of 20 GB on Orgo. The nearest sizes are 40 GB and 60 GB [2].
+    orgo_region: "<<ORGO_REGION>>"
+    ssh_port: "<<ORGO_SSH_PORT_RW_ARCADE_1>>"
+    tailscale_name: "rw-arcade-1"
+    tailscale_ip: "<<TAILSCALE_IP_RW_ARCADE_1>>"
+    public_url: "<<ORGO_PUBLIC_URL_RW_ARCADE_1>>"
+    agent_os:
+      tenants: "one"
+      control_hub: "none listed in vm-specs.md. Where the two agents would run is unconfirmed."
+      agents: ["ceo", "support"]
+    whatsapp:
+      gateway_listen_address: "0.0.0.0"
+      gateway_listen_port: "<<WHATSAPP_GATEWAY_PORT>>"
+      phone_number_id: "<<WHATSAPP_PHONE_NUMBER_ID_RW_ARCADE_1>>"
+    models:
+      model_for_agents: "unconfirmed. vm-specs.md lists no model for this machine."
+    game_servers:
+      servers:
+        - "FIFA / EA Sports FC server"
+        - "Tekken 8 server"
+        - "Arc Raiders server"
+      port_in_vm_specs_diagram: 25565  # The diagram shows this port. Which server uses it is unconfirmed.
+      how_players_reach_it: "unconfirmed. Orgo public URLs are HTTPS addresses [9]."
+
+  rw-agentic-1:
+    role: "Startup group: five or more startups, each kept separate"
+    provider: "Orgo.ai (planned)"
+    size:
+      cpu: 4
+      ram_gb: 8
+      disk_size_gb: 100
+    orgo_region: "<<ORGO_REGION>>"
+    ssh_port: "<<ORGO_SSH_PORT_RW_AGENTIC_1>>"
+    tailscale_name: "rw-agentic-1"
+    tailscale_ip: "<<TAILSCALE_IP_RW_AGENTIC_1>>"
+    public_url: "<<ORGO_PUBLIC_URL_RW_AGENTIC_1>>"
+    agent_os:
+      tenants: "one per startup"
+      agents_per_tenant: ["ceo", "support"]
+    whatsapp:
+      gateway_listen_address: "0.0.0.0"
+      gateway_listen_port: "<<WHATSAPP_GATEWAY_PORT>>"
+      gateway_per_startup: true  # Planned in vm-specs.md. One WhatsApp number per startup is not decided.
+      phone_number_id: "<<WHATSAPP_PHONE_NUMBER_ID_RW_AGENTIC_1>>"
+    models:
+      cloud_model: "shared by all startups"
+      local_model: "one Qwen3-8B per startup is planned in vm-specs.md. It does not fit the machine on paper."
+      allocation_per_startup:  # From vm-specs.md. Five startups need 5 vCPU and 10 GB on a 4 vCPU / 8 GB machine (calculated).
+        cpu: 1
+        ram_gb: 2
+    startups:
+      - name: "<<STARTUP_1_NAME>>"
+      - name: "<<STARTUP_2_NAME>>"
+      - name: "<<STARTUP_3_NAME>>"
+      - name: "<<STARTUP_4_NAME>>"
+      - name: "<<STARTUP_5_NAME>>"
+    startup_tools:  # Ports are not recorded in the repository, so each is a placeholder.
+      gitea:
+        port: "<<GITEA_PORT>>"
+      open_webui:
+        port: "<<OPEN_WEBUI_PORT>>"
+      litellm:
+        port: "<<LITELLM_PORT>>"
+        role: "Model routing and cost tracking, as in vm-specs.md. Whether other machines use it is unconfirmed."
+    obsidian_sync:
+      vault_path: "<<OBSIDIAN_VAULT_PATH_RW_AGENTIC_1>>"  # One folder per startup inside the vault.
+      sync_interval_hours: 6
+
+  rw-business-guest:
+    role: "Day-to-day work of the partner on the ground in Rwanda"
+    provider: "unconfirmed: Orgo.ai, or a server in Rwanda. The connections do not differ."
+    size:
+      cpu: 2
+      ram_gb: 4
+      disk_size_gb: 50  # Same disk problem as RW-Arcade-1 if it is on Orgo.
+    orgo_region: "<<ORGO_REGION>>"  # Used only if the machine is on Orgo.
+    ssh_port: "<<ORGO_SSH_PORT_RW_BUSINESS_GUEST>>"
+    tailscale_name: "rw-business-guest"
+    tailscale_ip: "<<TAILSCALE_IP_RW_BUSINESS_GUEST>>"
+    public_url: "<<ORGO_PUBLIC_URL_RW_BUSINESS_GUEST>>"  # Needed only if the machine is on Orgo.
+    agent_os:
+      tenants: "one"
+      agents: ["ceo", "support", "research", "ops"]
+    whatsapp:
+      gateway_listen_address: "0.0.0.0"
+      gateway_listen_port: "<<WHATSAPP_GATEWAY_PORT>>"
+      phone_number_id: "<<WHATSAPP_PHONE_NUMBER_ID_RW_BUSINESS_GUEST>>"
+    models:
+      primary: "local model, Qwen3-8B"
+      fallback: "cloud model"
+    obsidian_sync:
+      vault_path: "<<OBSIDIAN_VAULT_PATH_RW_BUSINESS_GUEST>>"
+      sync_interval_hours: 6
+
+# The machine on the Studex side in South Africa. The repository does not describe it.
+studex_sa:
+  tailscale_name: "<<STUDEX_SA_NODE_NAME>>"
+  tailscale_ip: "<<TAILSCALE_IP_STUDEX_SA>>"
+  connection: "Reaches the control hub on RW-Template at port 42069 over Tailscale (vm-specs.md)."
+  hardware_and_software: "unconfirmed"
+
+# Access for administrators.
+administration:
+  ssh_user: "root"  # Orgo accepts SSH as root after a public key is added to the computer settings [10].
+  ssh_public_key: "<<ADMIN_SSH_PUBLIC_KEY>>"  # A public key. Never put a private key in the repository.
+  other_path: "SSH over Tailscale, if Tailscale runs on the machine. Unconfirmed."
+
+# The agents and their schedule, from vm-specs.md.
+agents:
+  brief_times_local: ["07:00", "21:30"]  # Morning brief and evening summary, Central African Time.
+  ceo:
+    task: "Morning brief and evening summary. On RW-Agentic-1, one per startup."
+  support:
+    task: "First-level questions and FAQ"
+  tech:
+    task: "Data from Dynatrace, New Relic and ServiceNow. On RW-Template."
+  research:
+    task: "Investigation across tools. On RW-Template and RW-Business-Guest."
+  ops:
+    task: "Tasks through Boltic. On RW-Template and RW-Business-Guest."
+
+# Cloud model: the Qwen API on Alibaba Cloud Model Studio.
+qwen_api:
+  provider: "Alibaba Cloud Model Studio"
+  base_url: "<<QWEN_BASE_URL>>"  # One endpoint per region [25][26].
+  region: "<<QWEN_REGION>>"  # Keys are region-specific and work with one endpoint only [24].
+  workspace_id: "<<QWEN_WORKSPACE_ID>>"  # Needed for the workspace-dedicated domain [28].
+  api_key: "<<QWEN_API_KEY>>"  # Secret.
+  model: "<<QWEN_CLOUD_MODEL_NAME>>"  # vm-specs.md says Qwen-Max. The API name (qwen-max or qwen4-max) is unconfirmed [27].
+  route: "unconfirmed. vm-specs.md says an endpoint in the UAE through a reseller. Model Studio lists no UAE region [26]."
+
+# WhatsApp: the Meta Cloud API settings that a gateway needs.
+whatsapp:
+  platform: "Meta WhatsApp Cloud API"
+  api_base_url: "https://graph.facebook.com"  # [18][20]
+  api_version: "<<WHATSAPP_API_VERSION>>"  # The path is /v<version>/<phone number id>/messages [18].
+  app_id: "<<META_APP_ID>>"
+  business_account_id: "<<WHATSAPP_BUSINESS_ACCOUNT_ID>>"  # Also called the Messaging account [18].
+  verify_token: "<<WHATSAPP_VERIFY_TOKEN>>"  # Secret. Checked on the GET request Meta sends [22].
+  app_secret: "<<WHATSAPP_APP_SECRET>>"  # Secret. Used to check the X-Hub-Signature-256 header [22].
+  access_token: "<<WHATSAPP_ACCESS_TOKEN>>"  # Secret. A permanent token for a system user [18].
+  callback_url: "the public URL of the machine plus the gateway path. Whether Meta accepts an Orgo address is unconfirmed."
+  handle_duplicate_webhooks: true  # Meta retries failed posts for up to 7 days [22].
+  store_webhook_payloads: true  # Meta offers no way to fetch past webhook data [22].
+
+# Notes folder sync to Azure Blob Storage, from vm-specs.md.
+obsidian_sync:
+  storage: "Azure Blob Storage"
+  region: "<<AZURE_REGION>>"  # vm-specs.md says a Rwanda region. Whether Azure has one is unconfirmed.
+  storage_account_name: "<<AZURE_STORAGE_ACCOUNT_NAME>>"
+  container_name: "<<AZURE_BLOB_CONTAINER_NAME>>"
+  credential: "<<AZURE_BLOB_CREDENTIAL>>"  # Secret.
+  sync_interval_hours: 6
+  sync_tool: "<<OBSIDIAN_SYNC_TOOL>>"  # Unconfirmed. The name of the tool or plug-in that copies the folder.
+
+# Outside systems that the agents call. No account for any of them is recorded in the repository.
+outside_systems:
+  dynatrace:
+    used_by: "tech agent"
+    credential: "<<DYNATRACE_API_TOKEN>>"  # Secret.
+    account: "unconfirmed"
+  new_relic:
+    used_by: "tech agent"
+    credential: "<<NEW_RELIC_API_KEY>>"  # Secret.
+    account: "unconfirmed"
+  servicenow:
+    used_by: "tech agent"
+    credential: "<<SERVICENOW_CREDENTIAL>>"  # Secret.
+    account: "unconfirmed"
+  boltic:
+    used_by: "ops agent"
+    credential: "<<BOLTIC_API_TOKEN>>"  # Secret.
+    account: "unconfirmed"
+
+# To be filled in. Every placeholder in this file is listed here.
+# Secrets come from the machine's secrets file. Nothing on this list goes into git.
+#
+#   <<SECRETS_FILE_PATH>>                         Path of the secrets file on each machine
+#   <<TAILNET_NAME>>                              Name of the Tailscale network
+#   <<TAILSCALE_AUTH_KEY_FILE>>                   Path of the file that holds the Tailscale auth key
+#   <<TAILSCALE_AUTH_KEY>>                        Secret: Tailscale auth key
+#   <<ORGO_REGION>>                               Orgo region for the machines on Orgo
+#   <<TAILSCALE_IP_RW_TEMPLATE>>                  Tailscale address of RW-Template
+#   <<TAILSCALE_IP_RW_ARCADE_1>>                  Tailscale address of RW-Arcade-1
+#   <<TAILSCALE_IP_RW_AGENTIC_1>>                 Tailscale address of RW-Agentic-1
+#   <<TAILSCALE_IP_RW_BUSINESS_GUEST>>            Tailscale address of RW-Business-Guest
+#   <<TAILSCALE_IP_STUDEX_SA>>                    Tailscale address of the Studex SA machine
+#   <<STUDEX_SA_NODE_NAME>>                      Tailscale name of the Studex SA machine
+#   <<ORGO_SSH_PORT_RW_TEMPLATE>>                 SSH port of RW-Template
+#   <<ORGO_SSH_PORT_RW_ARCADE_1>>                  SSH port of RW-Arcade-1
+#   <<ORGO_SSH_PORT_RW_AGENTIC_1>>                 SSH port of RW-Agentic-1
+#   <<ORGO_SSH_PORT_RW_BUSINESS_GUEST>>            SSH port of RW-Business-Guest, if it is on Orgo
+#   <<ORGO_PUBLIC_URL_RW_TEMPLATE>>               Public HTTPS address of RW-Template
+#   <<ORGO_PUBLIC_URL_RW_ARCADE_1>>                Public HTTPS address of RW-Arcade-1
+#   <<ORGO_PUBLIC_URL_RW_AGENTIC_1>>               Public HTTPS address of RW-Agentic-1
+#   <<ORGO_PUBLIC_URL_RW_BUSINESS_GUEST>>          Public HTTPS address of RW-Business-Guest, if it is on Orgo
+#   <<WHATSAPP_GATEWAY_PORT>>                     Port the WhatsApp gateway listens on, per machine
+#   <<WHATSAPP_PHONE_NUMBER_ID_RW_TEMPLATE>>       WhatsApp phone number ID used by RW-Template
+#   <<WHATSAPP_PHONE_NUMBER_ID_RW_ARCADE_1>>       WhatsApp phone number ID used by RW-Arcade-1
+#   <<WHATSAPP_PHONE_NUMBER_ID_RW_AGENTIC_1>>      WhatsApp phone number ID used by RW-Agentic-1
+#   <<WHATSAPP_PHONE_NUMBER_ID_RW_BUSINESS_GUEST>>  WhatsApp phone number ID used by RW-Business-Guest
+#   <<OLLAMA_FALLBACK_MODEL_TAG>>                 Ollama tag of the fallback model (Mistral-7B)
+#   <<OBSIDIAN_VAULT_PATH_RW_TEMPLATE>>           Path of the notes folder on RW-Template
+#   <<OBSIDIAN_VAULT_PATH_RW_AGENTIC_1>>          Path of the notes folder on RW-Agentic-1
+#   <<OBSIDIAN_VAULT_PATH_RW_BUSINESS_GUEST>>     Path of the notes folder on RW-Business-Guest
+#   <<STARTUP_1_NAME>>                            Name of startup 1
+#   <<STARTUP_2_NAME>>                            Name of startup 2
+#   <<STARTUP_3_NAME>>                            Name of startup 3
+#   <<STARTUP_4_NAME>>                            Name of startup 4
+#   <<STARTUP_5_NAME>>                            Name of startup 5
+#   <<GITEA_PORT>>                                Port of Gitea on RW-Agentic-1
+#   <<OPEN_WEBUI_PORT>>                            Port of Open WebUI on RW-Agentic-1
+#   <<LITELLM_PORT>>                               Port of LiteLLM on RW-Agentic-1
+#   <<ADMIN_SSH_PUBLIC_KEY>>                      Public SSH key of the administrator
+#   <<QWEN_BASE_URL>>                              Model Studio endpoint
+#   <<QWEN_REGION>>                                Model Studio region
+#   <<QWEN_WORKSPACE_ID>>                         Model Studio workspace ID
+#   <<QWEN_API_KEY>>                              Secret: Qwen API key
+#   <<QWEN_CLOUD_MODEL_NAME>>                      API name of the cloud model
+#   <<WHATSAPP_API_VERSION>>                      Version in the Meta API path
+#   <<META_APP_ID>>                                ID of the Meta app
+#   <<WHATSAPP_BUSINESS_ACCOUNT_ID>>              ID of the WhatsApp Business Account
+#   <<WHATSAPP_VERIFY_TOKEN>>                     Secret: webhook verify token
+#   <<WHATSAPP_APP_SECRET>>                       Secret: Meta app secret
+#   <<WHATSAPP_ACCESS_TOKEN>>                     Secret: permanent access token
+#   <<AZURE_REGION>>                               Azure region of the storage account
+#   <<AZURE_STORAGE_ACCOUNT_NAME>>                Name of the storage account
+#   <<AZURE_BLOB_CONTAINER_NAME>>                  Name of the storage container
+#   <<AZURE_BLOB_CREDENTIAL>>                     Secret: storage credential
+#   <<OBSIDIAN_SYNC_TOOL>>                         Name of the tool or plug-in that syncs
+#   <<DYNATRACE_API_TOKEN>>                        Secret: Dynatrace token
+#   <<NEW_RELIC_API_KEY>>                          Secret: New Relic key
+#   <<SERVICENOW_CREDENTIAL>>                      Secret: ServiceNow credential
+#   <<BOLTIC_API_TOKEN>>                           Secret: Boltic token
