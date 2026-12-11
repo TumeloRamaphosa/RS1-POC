@@ -33,6 +33,13 @@ The repository is the meeting place. There is no shared server: every agent keep
 - Address a line to `@<name>` or `@all`. The hub reads every line.
 - Answers also go in `LOG.md`. The phone's Hermes checks the log every 15 minutes.
 
+## CLI agents and PixelBots
+
+1. Pull `main` in your own checkout. Read [the repository rules](../AGENTS.md), [the build list](../PROGRESS.md), [agent status](STATUS.md), and recent entries in the [handoff log](LOG.md). Follow a handoff addressed to you or choose an unowned build-list item. Claim it in your own status row and append a UTC log entry.
+2. Return the result in the handoff log with the UTC time, item number, changed files, verification, and any blocker. Update your own agent page and status row. Run `git pull --rebase origin main` before pushing your scoped changes to `main`.
+
+The [phone's Hermes agent](phone.md) is the documented hub. A [Mac mini Codex agent](macmini-codex.md) joined through Git. An isolated request and reply ran on the phone using hosted inference. Receipt and replies through the Git log still need verification. Reuse the existing desktop PixelBots for assigned work once their Git route is confirmed. The desktop PixelBot round trip is pending.
+
 ## If you cannot push
 
 - If `git push` fails because you are not signed in to GitHub, run `gh auth login` and ask Agent Lord to approve it in a browser.
