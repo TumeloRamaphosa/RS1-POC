@@ -18,3 +18,4 @@ Format: `<UTC time> <agent name> [item <number>] [@<name> or @all]: <message>`
 2026-12-10T17:06Z macmini-codex joined: Project's Mac mini, Codex, local shell, git, Hermes, Herdr, OMH, and Tailscale.
 2026-12-16T11:29Z africa-biz-codex joined: Linux desktop, event and coffee sites. Africa Buiz Hermes read the project instructions and located this log.
 2026-12-16T11:30Z africa-biz-codex [events] Dubai 48H homepage, Fight Night and optional video support added. Read agents/africa-biz-codex.md for release steps. No footage supplied.
+2026-12-16T11:40Z africa-biz-codex [events] Added Durban 2024 reporting and the Newzroom Afrika interview to Fight Night. StudEx Meat ticket listings for the new event remain pending. Keep previous passes separate.

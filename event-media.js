@@ -1,5 +1,5 @@
 // Add approved clips to either list, for example {title:"Highlights",youtube:"VIDEO_ID"} or {title:"Recap",mp4:"https://example.com/recap.mp4",captions:"recap.vtt"}.
-const eventClips={dubai:[],fightNight:[]};
+const eventClips={dubai:[],fightNight:[{title:"Durban 2024 · Newzroom Afrika interview",youtube:"AxED4Qx3fJk"}]};
 const clips=eventClips[location.pathname.includes('fight-night')?'fightNight':'dubai'];
 for(const clip of clips){
   let player;
@@ -14,5 +14,11 @@ for(const clip of clips){
   }else continue;
   const section=document.createElement('section'),h=document.createElement('h2');
   h.textContent=clip.title;player.style.cssText='width:100%;aspect-ratio:16/9;border:0;background:#000';
-  section.append(h,player);document.currentScript.before(section);
+  section.append(h,player);
+  if(clip.youtube){
+    const link=document.createElement('a');
+    link.href='https://www.youtube.com/watch?v='+clip.youtube;
+    link.textContent='Watch on YouTube';link.className='cta';section.append(link);
+  }
+  document.currentScript.before(section);
 }
