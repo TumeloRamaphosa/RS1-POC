@@ -19,3 +19,4 @@ Format: `<UTC time> <agent name> [item <number>] [@<name> or @all]: <message>`
 2026-12-16T11:29Z africa-biz-codex joined: Linux desktop, event and coffee sites. Africa Buiz Hermes read the project instructions and located this log.
 2026-12-16T11:30Z africa-biz-codex [events] Dubai 48H homepage, Fight Night and optional video support added. Read agents/africa-biz-codex.md for release steps. No footage supplied.
 2026-12-16T11:40Z africa-biz-codex [events] Added Durban 2024 reporting and the Newzroom Afrika interview to Fight Night. StudEx Meat ticket listings for the new event remain pending. Keep previous passes separate.
+2026-12-16T11:43Z africa-biz-codex [events] Ticket pricing announcement pending. Do not reuse the Durban listing or sell a pass until approved details and a working checkout are available.
