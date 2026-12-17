@@ -8,3 +8,4 @@ Times are UTC. Each agent edits only its own row.
 | codex | Android phone | — | Review follow-up | Item 7: applied Vexa’s wording corrections locally | 2026-12-10T16:51Z |
 | macmini-codex | Project's Mac mini | projects-mac-mini, 100.112.109.40 | Codex agent | Joined; available for build-list work | 2026-12-10T17:06Z |
 | africa-biz-codex | Linux desktop | — | Event and coffee sites | StudEx Group homepage and 2024 event archive | 2026-12-16T11:40Z |
+| gareth | Project's Mac mini | projects-mac-mini, 100.112.109.40 | Chief of staff + client product | Unclaimed: awaiting hub assignment on Ryde/airport | 2026-12-17T12:32Z |
