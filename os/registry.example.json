@@ -1,0 +1,208 @@
+{
+  "updated": "2026-12-17",
+  "note": "Copy to registry.json and edit probe paths for your machine. kind = service|binary|profile|dir|file.",
+  "agents": [
+    {
+      "id": "hermes",
+      "name": "Hermes",
+      "lane": "Orchestration",
+      "kind": "service",
+      "probe": "http://127.0.0.1:8642/health",
+      "role": "Main agent, gateway, tools"
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "lane": "Build",
+      "kind": "binary",
+      "probe": "codex",
+      "role": "Repo builder"
+    },
+    {
+      "id": "claude",
+      "name": "Claude Code",
+      "lane": "Build",
+      "kind": "binary",
+      "probe": "claude",
+      "role": "Repo builder"
+    },
+    {
+      "id": "cursor-agent",
+      "name": "Cursor Agent",
+      "lane": "Build",
+      "kind": "binary",
+      "probe": "cursor-agent",
+      "role": "IDE-side builder"
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "lane": "Build",
+      "kind": "binary",
+      "probe": "copilot",
+      "role": "GitHub-native agent; PR reviews and comments",
+      "acp": "copilot --acp"
+    },
+    {
+      "id": "copilot-app",
+      "name": "Copilot (app)",
+      "lane": "Build",
+      "kind": "binary",
+      "probe": "copilot",
+      "role": "Opens the Copilot desktop app",
+      "acp": null
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "lane": "Compute",
+      "kind": "service",
+      "probe": "http://127.0.0.1:11434/api/tags",
+      "role": "Local models: llama3.2:3b, ornith:9b, nomic-embed-text"
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "lane": "Source",
+      "kind": "service",
+      "probe": "http://127.0.0.1:3000/api/v1/version",
+      "role": "Local git host, private mirror target"
+    },
+    {
+      "id": "nozi-chief",
+      "name": "Nozi Chief",
+      "lane": "Chief of staff",
+      "kind": "profile",
+      "probe": "nozi-chief",
+      "role": "Board, approvals, routing"
+    },
+    {
+      "id": "nozi-sourcing",
+      "name": "Nozi Sourcing",
+      "lane": "Coffee / Uvelka",
+      "kind": "profile",
+      "probe": "nozi-sourcing",
+      "role": "Lots, cupping, draft offers"
+    },
+    {
+      "id": "nozi-export-ops",
+      "name": "Nozi Export Ops",
+      "lane": "Corridor",
+      "kind": "profile",
+      "probe": "nozi-export-ops",
+      "role": "Routes, docs, Krasnodar channel"
+    },
+    {
+      "id": "nozi-commerce",
+      "name": "Nozi Commerce",
+      "lane": "Storefront",
+      "kind": "profile",
+      "probe": "nozi-commerce",
+      "role": "Product pages, Shopify drafts"
+    },
+    {
+      "id": "nozi-growth",
+      "name": "Nozi Growth",
+      "lane": "Demand",
+      "kind": "profile",
+      "probe": "nozi-growth",
+      "role": "Campaigns, launch copy"
+    },
+    {
+      "id": "nozi-finance",
+      "name": "Nozi Finance",
+      "lane": "Numbers",
+      "kind": "profile",
+      "probe": "nozi-finance",
+      "role": "Cost models, U2 rail maths"
+    },
+    {
+      "id": "nozi-compliance",
+      "name": "Nozi Compliance",
+      "lane": "Screening",
+      "kind": "profile",
+      "probe": "nozi-compliance",
+      "role": "EUDR, sanctions method, POPIA"
+    },
+    {
+      "id": "nozi-support",
+      "name": "Nozi Support",
+      "lane": "After-sales",
+      "kind": "profile",
+      "probe": "nozi-support",
+      "role": "Ticket drafts"
+    },
+    {
+      "id": "nozi-page-agent",
+      "name": "Nozi Page Agent",
+      "lane": "Market scan",
+      "kind": "profile",
+      "probe": "nozi-page-agent",
+      "role": "Read-only weekly scan"
+    },
+    {
+      "id": "meat-chief",
+      "name": "Meat Chief",
+      "lane": "StudEx Meat",
+      "kind": "profile",
+      "probe": "meat-chief",
+      "role": "UAE pipeline, 16 packs"
+    },
+    {
+      "id": "openclaw",
+      "name": "OpenClaw",
+      "lane": "Harness",
+      "kind": "service",
+      "probe": "http://127.0.0.1:18789/health",
+      "role": "Gateway \u00b7 Discord, Slack, WhatsApp, ClickClack"
+    },
+    {
+      "id": "openclaw-main",
+      "name": "OpenClaw \u00b7 Main Agent",
+      "lane": "Harness",
+      "kind": "dir",
+      "probe": "~/.openclaw/agents/main",
+      "role": "Default agent"
+    },
+    {
+      "id": "openclaw-coffee",
+      "name": "OpenClaw \u00b7 Coffee",
+      "lane": "Coffee",
+      "kind": "dir",
+      "probe": "~/.openclaw/agents/coffee",
+      "role": "Coffee workspace lane"
+    },
+    {
+      "id": "openclaw-meat",
+      "name": "OpenClaw \u00b7 Meat",
+      "lane": "StudEx Meat",
+      "kind": "dir",
+      "probe": "~/.openclaw/agents/meat",
+      "role": "Meat workspace lane"
+    },
+    {
+      "id": "openclaw-robusca",
+      "name": "OpenClaw \u00b7 Robusca",
+      "lane": "Coordination",
+      "kind": "dir",
+      "probe": "~/.openclaw/agents/robusca",
+      "role": "Coordinator persona"
+    },
+    {
+      "id": "studex-studio",
+      "name": "Content Studio",
+      "lane": "Content",
+      "kind": "file",
+      "probe": "~/studex-studio/daily.py",
+      "role": "Five videos a day, local"
+    },
+    {
+      "id": "studex-brain",
+      "name": "Brain",
+      "lane": "Memory",
+      "kind": "file",
+      "probe": "~/studex-brain/manifest.json",
+      "role": "RAG index over the vault"
+    }
+  ]
+}
